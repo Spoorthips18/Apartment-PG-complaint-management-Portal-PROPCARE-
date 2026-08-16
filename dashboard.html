@@ -1,0 +1,224 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PropCare | Complaint Management</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside>
+        <div class="brand">
+          <div class="logo">
+           <img src="/logo.jpg" alt="PropCare Logo" class="logo-image">
+           <div><h1>PropCare</h1>
+          <small>RESIDENT PORTAL</small>
+           </div>
+          </div>
+        </div>
+        <div class="navlabel">MAIN MENU</div>
+        <a class="nav active" href="#dashboard" target="_main"
+          ><span>▦</span><span>Dashboard</span></a
+        ><a class="nav" href="#complaints"
+          ><span>▤</span><span>My Complaints</span></a
+        ><a class="nav" href="#new" id="sideNew"
+          ><span>＋</span><span>Raise a Complaint</span></a
+        >
+        <div class="navlabel" style="margin-top: 24px">ACCOUNT</div>
+        <a class="nav" href="#profile" id="profileLink"><span>◉</span><span>My Profile</span></a
+        ><a class="nav" href="#support" id="supportLink"
+          ><span>?</span><span>Help &amp; Support</span></a
+        >
+        <div class="help">
+          <strong>Need urgent help?</strong>For safety or emergency issues,
+          contact the building manager,phone:18001234567
+        </div>
+      </aside>
+      <main id="dashboard">
+        <header class="top">
+          <div>
+            <p id="date"></p>
+            <h2>Good morning, Ananya!</h2>
+          </div>
+          <div class="profile">
+            <button class="bell" aria-label="Notifications">♧</button>
+            <div class="avatar">AS</div>
+          </div>
+        </header>
+        <section class="welcome">
+          <div>
+            <h3>How can we help you today?</h3>
+            <p>
+              Report an issue and we'll make sure it reaches the right team.
+            </p>
+          </div>
+          <button class="primary" id="newComplaint">+ Raise a complaint</button>
+        </section>
+        <section class="stats">
+          <div class="stat">
+            <div class="stathead"><span>Total complaints</span><i>▤</i></div>
+            <b id="totalCount">4</b><small>All time</small>
+          </div>
+          <div class="stat">
+            <div class="stathead"><span>Open</span><i>◷</i></div>
+            <b id="openCount">1</b><small>Needs attention</small>
+          </div>
+          <div class="stat">
+            <div class="stathead"><span>In progress</span><i>◌</i></div>
+            <b id="progressCount">2</b><small>Being worked on</small>
+          </div>
+          <div class="stat">
+            <div class="stathead"><span>Resolved</span><i>✓</i></div>
+            <b id="resolvedCount">1</b><small>Successfully closed</small>
+          </div>
+        </section>
+        <section class="workspace" id="complaints">
+          <div class="panel">
+            <div class="paneltop">
+              <h3>Recent complaints</h3>
+              <a href="#complaints">View all</a>
+            </div>
+            <div class="filters">
+              <div class="search">
+                <span>⌕</span
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Search complaints"
+                />
+              </div>
+              <select class="filter" id="statusFilter">
+                <option value="All">All statuses</option>
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Cancelled</option>
+              </select>
+              <select class="filter" id="categoryFilter">
+                <option value="All">All categories</option>
+                <option>Plumbing</option>
+                <option>Electricity</option>
+                <option>Internet</option>
+                <option>Housekeeping</option>
+              </select>
+            </div>
+            <div class="complaints" id="complaintList"></div>
+          </div>
+          <section class="panel detail">
+            <div class="detailtop">
+              <h3>Complaint details</h3>
+              <span class="status progress" id="detailStatus">In Progress</span>
+            </div>
+            <p class="detailid" id="detailId"></p>
+            <div class="drow">
+              <div class="dlabel">Issue</div>
+              <div class="dvalue" id="detailTitle"></div>
+            </div>
+            <div class="drow">
+              <div class="dlabel">Description</div>
+              <div class="dvalue" id="detailDescription"></div>
+            </div>
+            <div class="drow">
+              <div class="dlabel">Location &amp; priority</div>
+              <div class="dvalue" id="detailLocation"></div>
+            </div>
+            <div class="drow">
+              <div class="dlabel">Reported on</div>
+              <div class="dvalue" id="detailDate"></div>
+            </div>
+            <div class="actions">
+              <button class="secondary" id="editBtn">Edit</button
+              ><button class="secondary danger" id="cancelBtn">Cancel</button
+              ><button class="secondary danger" id="deleteBtn">Delete</button>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <dialog id="modal">
+      <div class="modalhead">
+        <h3 id="modalTitle">Raise a complaint</h3>
+        <button class="close" id="closeModal" aria-label="Close">×</button>
+      </div>
+      <form class="form" id="form" novalidate>
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label for="resident">Resident name</label
+          ><input id="resident" required placeholder="Your full name" /><span
+            class="error"
+          ></span>
+        </div>
+        <div class="field">
+          <label for="flat">Room / Flat number</label
+          ><input id="flat" required placeholder="e.g. B-402" /><span
+            class="error"
+          ></span>
+        </div>
+        <div class="field">
+          <label for="contact">Contact information</label
+          ><input
+            id="contact"
+            required
+            type="tel"
+            placeholder="Phone number"
+          /><span class="error"></span>
+        </div>
+        <div class="field">
+          <label for="formCategory">Category</label
+          ><select id="formCategory" required>
+            <option value="">Select category</option>
+            <option>Plumbing</option>
+            <option>Electricity</option>
+            <option>Internet</option>
+            <option>Housekeeping</option>
+            <option>Water Supply</option>
+            <option>Maintenance</option>
+            <option>Other</option></select
+          ><span class="error"></span>
+        </div>
+        <div class="field">
+          <label for="priority">Priority</label
+          ><select id="priority">
+            <option>Medium</option>
+            <option>Low</option>
+            <option>High</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="additional">Additional information</label
+          ><input
+            id="additional"
+            placeholder="Preferred visit time (optional)"
+          />
+        </div>
+        <div class="field full">
+          <label for="description">Describe the issue</label
+          ><textarea
+            id="description"
+            required
+            placeholder="Please share enough detail to help us resolve this quickly."
+          ></textarea
+          ><span class="error"></span>
+        </div>
+        <div class="formfoot">
+          <button type="button" class="secondary" id="formCancel">Cancel</button
+          ><button class="primary" type="submit">Submit complaint</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="infoModal" aria-labelledby="infoModalTitle">
+      <div class="modalhead">
+        <h3 id="infoModalTitle"></h3>
+        <button class="close" id="closeInfoModal" aria-label="Close">×</button>
+      </div>
+      <div class="info-content" id="infoModalContent"></div>
+    </dialog>
+    <div class="toast" id="toast"></div>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
